@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SKVLK Creator Lounge</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;1,6..96,600&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120B10; --panel:#1C1219; --ink:#F3E9EE; --muted:#B49FAB; --rule:#3A2733;
+  --accent:#F0457A; --gold:#D9A857; --ok:#6FD3A0; --onaccent:#1A0710;
+  --disp:'Bodoni Moda',Georgia,'Times New Roman',serif;
+  --body:'Source Sans 3',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 12px}
+.bar b{font-family:var(--disp);font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.bar span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.heroimg{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;max-width:100%;background:var(--panel)}
+.heroimg img{width:100%;height:100%;object-fit:cover}
+.heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,11,16,.15) 0%,rgba(18,11,16,.55) 40%,rgba(18,11,16,.95) 100%)}
+.herotext h1,.herotext .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+@media (max-width:560px){.heroimg{aspect-ratio:4/5}}
+.herotext{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(34px,7.5vw,60px);line-height:1.02;margin:8px 0 0;text-wrap:balance}
+h1 em{font-style:italic;font-weight:600;color:var(--accent)}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(24px,4.5vw,32px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--gold)}
+p{margin:0 0 14px}
+.lede{font-size:20px;line-height:1.5;margin:22px 0 18px;max-width:62ch}
+.lede b{color:var(--accent)}
+.pass{border:1px solid var(--gold);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;background:linear-gradient(135deg,rgba(217,168,87,.12),rgba(240,69,122,.06));margin:0 0 18px}
+.pass div{min-width:0}
+.pass dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pass dd{margin:2px 0 0;font-weight:700;font-size:16px}
+.cta{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;text-decoration:none;padding:13px 24px;border-radius:999px;font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{border-top:1px solid var(--rule);padding-block:32px;margin-top:30px}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;position:relative;background:var(--panel);min-width:0}
+.gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.gallery figcaption{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(18,11,16,.75);padding:3px 8px;border-radius:999px}
+.g1{grid-column:span 4}.g2{grid-column:span 2;grid-row:span 2}.g2 img{aspect-ratio:auto;height:100%}
+.g3,.g4{grid-column:span 2}.g5{grid-column:span 3}.g6{grid-column:span 3}
+@media (max-width:560px){.gallery{grid-template-columns:1fr 1fr}.g1,.g5,.g6{grid-column:span 2}.g2,.g3,.g4{grid-column:span 1;grid-row:auto}.g2 img{aspect-ratio:3/4}}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.perk{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.perk p{margin:0;color:var(--muted);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:14px;color:var(--accent);border:1px solid var(--rule);border-radius:10px;height:44px;display:grid;place-items:center}
+.steps li div{min-width:0}
+.steps p{margin:0;color:var(--muted)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.role{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.role p{margin:0;color:var(--muted);font-size:15px}
+ul.tight{margin:0;padding-left:20px;display:grid;gap:8px}
+ul.tight li::marker{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.tag{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.tag.must{border-color:var(--gold)}
+.tag:hover{border-color:var(--accent)}
+.cap{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.cap p{margin:6px 0 10px;font-size:16px}
+.cap small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.copy{font:600 13px var(--body);background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 12px;cursor:pointer}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--muted);font-size:15px;margin-top:6px}
+.note b{color:var(--ink)}
+.press{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--disp);font-size:20px;font-weight:600;margin-top:6px}
+.press span{color:var(--muted);font-family:var(--body);font-size:15px;font-weight:400;align-self:center}
+form{display:grid;gap:22px}
+fieldset{border:1px solid var(--rule);border-radius:14px;padding:18px;margin:0;display:grid;gap:14px;min-width:0}
+legend{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding:0 8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:grid;gap:5px;font-size:15px;font-weight:600;min-width:0}
+label .hint{font-weight:400;color:var(--muted);font-size:13px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
+input[type=file]{padding:9px}
+.check{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.release{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;max-height:300px;overflow:auto;font-size:14px;line-height:1.55;color:var(--muted)}
+.release h4{margin:0 0 8px;color:var(--ink);font-size:15px}
+.release ol{padding-left:20px;margin:0;display:grid;gap:8px}
+button[type=submit]{font:700 17px var(--body);background:var(--accent);color:var(--onaccent);border:0;border-radius:999px;padding:15px 26px;cursor:pointer;justify-self:start}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{border-radius:12px;padding:16px 18px;font-weight:600}
+.msg.ok{background:rgba(111,211,160,.12);border:1px solid var(--ok)}
+.msg.warn{background:rgba(240,69,122,.10);border:1px solid var(--accent)}
+.hp{position:absolute;left:-9999px}
+footer{border-top:1px solid var(--rule);padding-top:22px;margin-top:30px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+footer b{color:var(--ink)}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.heroimg img{animation:zoom 14s ease-out both}@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}}
+.hosts{display:grid;gap:12px;margin-top:16px}
+.host{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;display:grid;gap:4px}
+.host .nm{font-family:var(--disp);font-size:22px;font-weight:800;line-height:1.15}
+.host .nm a{color:var(--ink);text-decoration:none}
+.host .ttl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.host p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.host p b{color:var(--ink)}
+.thanks{margin:14px 0 0;color:var(--muted);font-size:14px}
+.thanks a{color:var(--muted)}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><b>PR STARPOWER</b><span>VIP · Invitation only</span></div>
+
+  <div class="heroimg">
+    <img src="images/lounge26/hero.jpg" alt="The SKVLK FEST main stage lit up at sunset, with white and red VIP lounge seating in front">
+    <div class="herotext">
+      <p class="eyebrow">You've been selected</p>
+      <h1>Welcome to the SKVLK FEST <em>VIP Creator Lounge</em></h1>
+    </div>
+  </div>
+
+  <p class="lede">Congratulations. <b>Team Terry hand-picked you</b> for the VIP Creator Lounge at SKVLK FEST, a private mansion party where Hollywood, music and creator culture meet. Past years brought out Chris Brown, GloRilla, Tyga, Leon Thomas and Leonardo DiCaprio. This year is bigger. Your look is on us, courtesy of our sponsor <b>Dolls Kill</b>. You bring the energy.</p>
+
+  <dl class="pass">
+    <div><dt>Event</dt><dd>SKVLK FEST 2026</dd></div>
+    <div><dt>Date</dt><dd>Saturday, Nov 7 · Starts 6 PM</dd></div>
+    <div><dt>Where</dt><dd>Private estate, sent with your new link</dd></div>
+    <div><dt>Your access</dt><dd>VIP lounges + creator check-in</dd></div>
+  </dl>
+  <a class="cta" href="#register">Registration closed &middot; Details below</a>
+
+  <section aria-labelledby="hosts">
+    <h2 id="hosts">Your hosts</h2>
+    <p>From your first text to your final post, you're in the care of the PR STARPOWER team.</p>
+    <div class="hosts">
+      <div class="host"><span class="ttl">Head of PR STARPOWER · Lounge Producer</span><span class="nm">Terry Matari Bryant</span><p>Your host and point person. Terry curated this year's creators and produces the VIP Creator Lounge experience. For anything you need, text Terry at <b>646-315-2942</b>.</p></div>
+      <div class="host"><span class="ttl">Lounge Assistant</span><span class="nm"><a href="https://www.instagram.com/okitsmetatiii/" target="_blank" rel="noopener">Tati · @okitsmetatiii</a></span><p>Tati assists Terry in the lounge and helps look after our creators on the night.</p></div>
+    </div>
+    <p class="thanks">Special thanks to Pary al Zahawi (<a href="https://www.instagram.com/only1pary/" target="_blank" rel="noopener">@only1pary</a>) for bringing members of her circle to the lounge.</p>
+  </section>
+
+  <section aria-labelledby="exp">
+    <h2 id="exp">The VIP experience</h2>
+    <p>Red carpet entrance, private lounges, mountain-view terraces and a front-row view of the main stage. The PR STARPOWER team will be in the lounge all night to take care of you.</p>
+    <div class="gallery">
+      <figure class="g1"><img src="images/lounge26/lawn.jpg" alt="Black velvet lounge seating on red carpet facing the stage" loading="lazy"><figcaption>VIP lounge</figcaption></figure>
+      <figure class="g2"><img src="images/lounge26/entry.jpg" alt="Red carpet stairs between white lattice screens" loading="lazy"><figcaption>Red carpet entry</figcaption></figure>
+      <figure class="g3"><img src="images/lounge26/stage.jpg" alt="White tufted sofas with skeleton pillows in front of the stage riser" loading="lazy"><figcaption>Stage-side seating</figcaption></figure>
+      <figure class="g4"><img src="images/lounge26/terrace.jpg" alt="Covered red-carpet terrace lounge with velvet seating and bar stools" loading="lazy"><figcaption>Terrace lounge</figcaption></figure>
+      <figure class="g5"><img src="images/lounge26/view.jpg" alt="Velvet sofas and gold tables on a balcony overlooking the mountains" loading="lazy"><figcaption>The view</figcaption></figure>
+      <figure class="g6"><img src="images/lounge26/hero.jpg" alt="Lit stage and lounge seating at dusk" loading="lazy"><figcaption>After dark</figcaption></figure>
+    </div>
+    <div class="perks">
+      <div class="perk"><h3>VIP lounges</h3><p>Your home base all night, to relax, recharge, film and go live.</p></div>
+      <div class="perk"><h3>Meet and greets</h3><p>Hosted group moments as part of the VIP experience. Join if you'd like, never required.</p></div>
+      <div class="perk"><h3>The lineup</h3><p>We'll send you the headliners and full show details in your confirmation.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="look">
+    <h2 id="look">Your look</h2>
+    <ul class="tight">
+      <li><b>Your gift:</b> pick two pieces on <a href="https://www.dollskill.com" target="_blank" rel="noopener">dollskill.com</a>. They're yours to keep.</li>
+      <li><b>Your choice:</b> you don't have to wear Dolls Kill. You're welcome to bring a change or two, and to switch looks during the night.</li>
+      <li><b>Our one ask:</b> give our sponsor some love on your Instagram. Post or share a Story in your Dolls Kill pieces, and tag <b>@dollskill</b> with <b>#gifted</b>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><div><b>Registration is closed.</b><p>Thank you to everyone who signed up. We are not taking new registrations on this page.</p></div></li>
+      <li><div><b>Stand by for your new link.</b><p>Friday evening, Nov. 6, registered creators get a new link from the PR STARPOWER team with the address, your VIP check-in time and the full details.</p></div></li>
+      <li><div><b>Start the party early.</b><p>Get-ready content, the drive up, the arrival. The excitement starts before you get there.</p></div></li>
+      <li><div><b>Live it up.</b><p>When you arrive, our team will direct you on where to go and what to do. Check in with the PR STARPOWER team, enjoy the festival, come back to the VIP lounge, look amazing and go live.</p></div></li>
+      <li><div><b>Parking.</b><p>On-property parking is for talent and VIPs arranged in advance. If you're a VIP and would like to park at the house, text Terry at <b>646-315-2942</b> before you arrive.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="roles">
+    <h2 id="roles">Pick your vibe</h2>
+    <p>Choose the one that feels like you. Everyone is welcome in every part of the lounge.</p>
+    <div class="roles">
+      <div class="role"><h3>Style Squad</h3><p>You're the look of the night: carpet moments, outfit changes, photo moments.</p></div>
+      <div class="role"><h3>Correspondent</h3><p>On camera: reactions, interviews and festival moments. You may join the Newswire Hollywood live coverage.</p></div>
+      <div class="role"><h3>Live Team</h3><p>You go live from the lounges and the grounds so your followers feel like they're in the room.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="post">
+    <h2 id="post">Posting guide</h2>
+    <p>Have fun with it. Get great shots, be the life of the party, and bring your followers along.</p>
+    <ul class="tight">
+      <li><b>Before:</b> a get-ready video, try-on or "on my way" Story. "Getting ready for SKVLK FEST" is perfect.</li>
+      <li><b>During:</b> Stories and Lives from the VIP lounge, the carpet and the stage. Golden-hour shots on the terrace hit hardest.</li>
+      <li><b>After:</b> a recap post or Reel. We'd love it if you keep it up.</li>
+    </ul>
+    <h3 style="margin-top:22px">Tap to copy the tags</h3>
+    <div class="tags">
+      <button type="button" class="tag must" data-copy="#SKVLKFEST">#SKVLKFEST (always)</button>
+      <button type="button" class="tag" data-copy="@skvlkfest">@skvlkfest</button>
+      <button type="button" class="tag" data-copy="@dollskill">@dollskill</button>
+      <button type="button" class="tag" data-copy="@prstarpower">@prstarpower</button>
+      <button type="button" class="tag" data-copy="@newswirehollywoodnetwork">@newswirehollywoodnetwork</button>
+      <button type="button" class="tag" data-copy="#gifted">#gifted</button>
+    </div>
+    <p>Feel free to tag the headliners too. We'll send their handles with the lineup.</p>
+    <p class="note"><b>One rule we have to follow:</b> when a post shows your gifted Dolls Kill pieces, put <b>#gifted</b> or "Gifted by @dollskill" at the start of the caption, or as on-screen text in Stories and Lives. It's a U.S. Federal Trade Commission rule, and it protects you as well as the brand.</p>
+
+    <h3 style="margin-top:22px">Caption starters</h3>
+    <div class="cap"><small>Getting ready</small><p>#gifted Getting ready for SKVLK FEST in @dollskill 🖤 See you in the VIP lounge. @skvlkfest @prstarpower #SKVLKFEST</p><button type="button" class="copy">Copy caption</button></div>
+    <div class="cap"><small>Live from the lounge</small><p>Live from the VIP Creator Lounge at @skvlkfest 🎡 Come hang. Wearing @dollskill #gifted @prstarpower #SKVLKFEST</p><button type="button" class="copy">Copy caption</button></div>
+    <div class="cap"><small>Recap</small><p>#gifted What a night. SKVLK FEST VIP Creator Lounge in my @dollskill look 🖤 Thank you @skvlkfest and @prstarpower. Coverage by @newswirehollywoodnetwork #SKVLKFEST</p><button type="button" class="copy">Copy caption</button></div>
+
+    <h3 style="margin-top:22px">What to bring</h3>
+    <ul class="tight">
+      <li>A fully charged phone and a power bank</li>
+      <li>A small clip-on wireless mic, and a pocket LED light if you have one</li>
+      <li>Leave big ring lights and tripods at home. The lounges are lit and styled for camera.</li>
+      <li>Photo ID and any outfit changes</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="press">
+    <h2 id="press">Coverage</h2>
+    <div class="press">Newswire Hollywood · Newswire Hollywood Network · Billboard <span>and more</span></div>
+  </section>
+
+  <section aria-labelledby="rules">
+    <h2 id="rules">VIP etiquette</h2>
+    <p class="lede" style="margin-top:0">You're the talent too. There will be a lot of high-profile celebrities in the house, and you belong in that room. Be fun, be confident and be fabulous. Say hi, share the vibe and enjoy the moment, then let it flow. Nobody here is a fan chasing a photo. We're all VIPs together.</p>
+    <p>Every star arrives with a team that protects their privacy, and we respect it. If someone's team says "not right now," smile, step back, and catch the next moment. Following the protocol is how we all keep the night beautiful and get invited back. And remember, the VIP Creator Lounge is your stage. That's where you take command, have fun and shine.</p>
+    <ul class="tight">
+      <li>18+ for the Creator Lounge. Bring a photo ID.</li>
+      <li>Arrive at your VIP check-in time, and keep your wristband on all night.</li>
+      <li>Keep the address private. Don't post it or share it.</li>
+      <li>Ask before you film or post a celebrity guest, and follow their team's lead. We'll set up the meet-and-greet moments.</li>
+      <li>Many festival guests are under 18. Keep minors out of your content unless a parent says OK.</li>
+      <li>Respect "no filming" areas and the family's private spaces.</li>
+      <li>Be kind to staff, security and each other. That's how we all get invited back.</li>
+    </ul>
+  </section>
+
+  <section id="register" aria-labelledby="reg">
+    <h2 id="reg">Registration is closed</h2>
+    <div class="msg ok">Thank you! Registration for the VIP Creator Lounge is now closed, and this page is no longer taking sign-ups.</div>
+    <p><b>Already registered? Stay on standby.</b> You will hear from us <b>Friday evening, Nov. 6</b>. The PR STARPOWER team will send you a new link with the address, your VIP check-in time and all the details for Saturday.</p>
+    <p>Until then, get your looks and your get-ready content together. Keep the address private once you have it.</p>
+  </section>
+
+  <!-- FOLLOW:START -->
+<style>section.sf{padding:0;margin:0;min-height:0}.sf .sf-h,.sf .sf-t{margin:0}.sf .sf-h{margin-bottom:6px}.sf{background:#0A0A0A;color:#F3F0EA;border-top:3px solid #D4AF37;font-family:inherit}.sf-w{max-width:1240px;margin:0 auto;padding:30px 18px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}.sf-h{font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin:0 0 6px}.sf-h b{color:#D4AF37}.sf-t{font-size:14px;color:#A9A39A;margin:0}.sf-row{display:flex;gap:12px;flex-wrap:wrap}.sf-i{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.35);color:#fff;transition:background .2s,border-color .2s,transform .2s}.sf-i svg{width:21px;height:21px}.sf-i:hover,.sf-i:focus-visible{background:#D4AF37;border-color:#D4AF37;color:#0A0A0A;transform:translateY(-2px)}.sf-net{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:13px;font-weight:600;letter-spacing:.06em}.sf-net span{text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#8C867D}.sf-net a{color:#E9E4DA;text-decoration:none}.sf-net a:hover{color:#D4AF37}.sf-net a[aria-current]{color:#D4AF37}@media (prefers-reduced-motion:reduce){.sf-i{transition:none}}</style>
+<section class="sf" aria-label="Follow PR STARPOWER"><div class="sf-w"><div><p class="sf-h">Follow <b>PR STARPOWER</b></p><p class="sf-t">Publicity, reputation and global access.</p></div><div class="sf-row"><a class="sf-i" href="https://www.facebook.com/prstarpower" target="_blank" rel="noopener me" aria-label="PR STARPOWER on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z" fill="currentColor"/></svg></a><a class="sf-i" href="https://www.instagram.com/prstarpower/" target="_blank" rel="noopener me" aria-label="PR STARPOWER on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></div></div></section>
+<!-- FOLLOW:END -->
+<footer>
+    <div><b>PR STARPOWER</b> · VIP Creator Lounge at SKVLK FEST</div>
+    <div>Registration closed. Questions: text Terry at <b>646-315-2942</b> · <b>info@prstarpower.com</b></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  function sel(el){var r=document.createRange();r.selectNodeContents(el);var x=getSelection();x.removeAllRanges();x.addRange(r)}
+  function copyText(t,btn,el){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1400)};try{navigator.clipboard.writeText(t).then(done,function(){sel(el||btn)})}catch(e){sel(el||btn)}}
+  document.querySelectorAll('.tag').forEach(function(b){b.addEventListener('click',function(){copyText(b.dataset.copy,b)})});
+  document.querySelectorAll('.cap .copy').forEach(function(b){var p=b.parentNode.querySelector('p');b.addEventListener('click',function(){copyText(p.textContent,b,p)})});
+
+  if(!document.getElementById('lounge-form'))return; // registration closed Nov 6, 2026
+  var form=document.getElementById('lounge-form'),err=document.getElementById('err'),btn=document.getElementById('submit');
+  function v(id){return (document.getElementById(id).value||'').trim()}
+  function c(id){return document.getElementById(id).checked?'Yes':'No'}
+  function show(html){err.innerHTML=html;err.hidden=false;err.scrollIntoView({behavior:'smooth',block:'center'})}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    if(v('f-honey'))return;
+    if(!v('f-name'))return show('Please add your name.');
+    if(!v('f-phone'))return show('Please add your mobile number so we can text you.');
+    if(!v('f-ig')&&!v('f-tt'))return show('Please add your Instagram or TikTok.');
+    if(!document.getElementById('f-agree').checked)return show('Please check the box to confirm you are 18+ and agree to the release.');
+    var data={
+      _subject:'VIP Creator Lounge: '+v('f-name'),_template:'table',_captcha:'false',
+      Name:v('f-name'),Team:v('f-team')||'-','Referred by':v('f-ref')||'-',Mobile:v('f-phone'),Email:v('f-email')||'-',Instagram:v('f-ig')||'-',TikTok:v('f-tt')||'-',
+      Followers:v('f-reach')||'-',Vibe:v('f-role')||'-',
+      'Dolls Kill picks':v('f-picks')||'(will text picks)',Sizes:v('f-sizes')||'-',
+      'Newswire live':c('f-live'),'Meet and greet':c('f-mg'),'Roster opt-in':c('f-roster'),
+      'Release (18+, agreed)':'Yes, '+new Date().toLocaleString('en-US')
+    };
+    var sum=Object.keys(data).filter(function(k){return k[0]!=='_'}).map(function(k){return k+': '+data[k]}).join('\n');
+    var body='VIP Creator Lounge registration\n'+sum;
+    var sms='sms:+16463152942?&body='+encodeURIComponent(body);
+    try{fetch('https://formsubmit.co/ajax/matariterry@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).catch(function(){})}catch(x){}
+    form.hidden=true;
+    var d=document.getElementById('done');
+    d.innerHTML='<div style="display:grid;gap:12px"><span>Last step: <b>hit Send</b> on the text that just opened, and you\'re registered. 🎉</span><a class="cta" style="text-align:center" href="'+sms+'">Didn\'t open? Tap to text my registration</a><span style="font-weight:400">Or text it yourself to <b>646-315-2942</b>. Your details:</span><pre id="sum" style="white-space:pre-wrap;font:14px var(--mono);background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:12px;margin:0;user-select:all"></pre></div>';
+    d.hidden=false;document.getElementById('sum').textContent=body;
+    d.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){location.href=sms},400);
+  });
+})();
+</script>
+</body>
+</html>
