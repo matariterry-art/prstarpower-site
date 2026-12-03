@@ -1,0 +1,26 @@
+# PR STARPOWER — HOUSE WIRE
+#
+# Our own items. These take a slot in The Wire alongside the trades,
+# and they are marked as ours so nobody confuses wire copy with our reporting.
+#
+# One item per line. Five fields, separated by the pipe character:
+#
+#   headline | link | beat | date | image
+#
+#   headline  What runs on the wire. Keep it under about 110 characters.
+#   link      A page on our site (news-something.html) or an outside URL.
+#   beat      Pulse, Business, or Tech.
+#   date      YYYY-MM-DD HH:MM in UTC. Leave blank to timestamp it now.
+#   image     Optional. A file in images/ — for example images/freda-payne-press-photo-2026.jpg
+#
+# Lines starting with # are ignored. Prune items once they go stale.
+# House items are never crowded out by wire copy.
+
+Tevin Campbell at 50: A Full Room in Los Angeles Is a Market Signal | news-tevin-campbell-50th-durability.html | Pulse | 2026-11-19 00:15 | images/tevin50/tevin-campbell-50th-card-prs.jpg
+Sheriff's Investigation Finds No Stabbing at Jamie Foxx's SKVLK Fest Halloween Party | statement-skvlk-fest-2026.html | Pulse | 2026-11-09 22:00 | images/skvlk-fest-2026-statement.jpg
+Tonight in Beverly Hills: Richard T. Jones hosts the 2026 Global Film Awards | news-agff-2026-global-film-awards-tonight.html | Pulse | 2026-11-05 16:00 | images/agff-2026-card.jpg
+Freda Payne sails with Holland America Line, October 29 to November 7 | news-freda-payne-holland-america.html | Pulse | 2026-10-29 18:00 | images/freda-payne-press-photo-2026.jpg
+
+Madonna tops the VMA nominations. That is a market signal, not a tribute. | news-madonna-vma-legacy-signal.html | Pulse | 2026-08-20 16:00
+
+The week Hollywood and the UN share a calendar | news-un-week-hollywood-split.html | Pulse | 2026-08-20 15:00
