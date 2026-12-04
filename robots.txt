@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://prstarpower.com/sitemap.xml
+
+User-agent: *
+Disallow: /dl-
